@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>TaskFlow Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+
+<body>
+
+<div class="background-glow glow1"></div>
+<div class="background-glow glow2"></div>
+
+<div class="container">
+
+<!-- ===========================
+SIDEBAR
+=========================== -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<div class="logo-icon">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</div>
+
+<div>
+
+<h2>TaskFlow</h2>
+
+<p>Organize. Focus. Achieve.</p>
+
+</div>
+
+</div>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="card total">
+
+<i class="fa-solid fa-list-check"></i>
+
+<h2 id="totalTasks">0</h2>
+
+<p>Total Tasks</p>
+
+</div>
+
+<div class="card completed">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<h2 id="completedTasks">0</h2>
+
+<p>Completed</p>
+
+</div>
+
+<div class="card pending">
+
+<i class="fa-solid fa-clock"></i>
+
+<h2 id="pendingTasks">0</h2>
+
+<p>Pending</p>
+
+</div>
+
+<div class="card overdue">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+<h2 id="overdueTasks">0</h2>
+
+<p>Overdue</p>
+
+</div>
+
+</div>
+
+
+<div class="progress-section">
+
+<div class="progress-title">
+
+<span>Today's Progress</span>
+
+<span id="progressPercent">0%</span>
+
+</div>
+
+<div class="progress-bar">
+
+<div id="progressFill"></div>
+
+</div>
+
+</div>
+
+
+<!-- MENU -->
+
+<h4 class="menu-title">
+
+MENU
+
+</h4>
+
+<ul class="menu">
+
+<li class="active" data-filter="all">
+
+<i class="fa-solid fa-list"></i>
+
+All Tasks
+
+</li>
+
+<li data-filter="pending">
+
+<i class="fa-solid fa-hourglass-half"></i>
+
+Pending
+
+</li>
+
+<li data-filter="completed">
+
+<i class="fa-solid fa-check-circle"></i>
+
+Completed
+
+</li>
+
+<li data-filter="overdue">
+
+<i class="fa-solid fa-circle-exclamation"></i>
+
+Overdue
+
+</li>
+
+<li data-filter="today">
+
+<i class="fa-solid fa-calendar-day"></i>
+
+Due Today
+
+</li>
+
+</ul>
+
+
+<h4 class="menu-title">
+
+PRIORITY
+
+</h4>
+
+<ul class="priority">
+
+<li>
+
+🔥 High
+
+</li>
+
+<li>
+
+⚡ Medium
+
+</li>
+
+<li>
+
+🌿 Low
+
+</li>
+
+</ul>
+
+
+<button id="clearCompleted">
+
+<i class="fa-solid fa-trash"></i>
+
+Clear Completed
+
+</button>
+
+</aside>
+
+
+<!-- ===========================
+MAIN
+=========================== -->
+
+<main class="main">
+
+
+<header>
+
+<div>
+
+<h1>
+
+👋 Welcome back!
+
+</h1>
+
+<p>
+
+Let's get things done today.
+
+</p>
+
+</div>
+
+
+<div class="top-controls">
+
+<div class="search-box">
+
+<i class="fa-solid fa-search"></i>
+
+<input
+type="text"
+id="searchTask"
+placeholder="Search tasks...">
+
+</div>
+
+
+<button id="themeToggle">
+
+<i class="fa-solid fa-moon"></i>
+
+</button>
+
+
+<select id="sortTasks">
+
+<option value="newest">
+
+Newest First
+
+</option>
+
+<option value="oldest">
+
+Oldest First
+
+</option>
+
+<option value="priority">
+
+Priority
+
+</option>
+
+<option value="deadline">
+
+Deadline
+
+</option>
+
+</select>
+
+</div>
+
+</header>
+
+
+<!-- ===========================
+ADD TASK
+=========================== -->
+
+<section class="add-task">
+
+<input
+type="text"
+id="taskInput"
+placeholder="What needs to be done? Press Enter or click + Add">
+
+
+<div class="row">
+
+<select id="priority">
+
+<option value="High">
+
+🔥 High
+
+</option>
+
+<option value="Medium" selected>
+
+⚡ Medium
+
+</option>
+
+<option value="Low">
+
+🌿 Low
+
+</option>
+
+</select>
+
+
+<select id="category">
+
+<option>General</option>
+
+<option>Study</option>
+
+<option>College</option>
+
+<option>Personal</option>
+
+<option>Shopping</option>
+
+<option>Health</option>
+
+<option>Work</option>
+
+</select>
+
+
+<input
+type="datetime-local"
+id="deadline">
+
+
+<input
+type="text"
+id="note"
+placeholder="Add a note (optional)">
+
+
+<button id="addTask">
+
++ Add Task
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- EMPTY STATE -->
+
+<section id="emptyState">
+
+<div class="empty-box">
+
+<div class="empty-icon">
+
+<i class="fa-solid fa-clipboard-check"></i>
+
+</div>
+
+<h2>
+
+No tasks here yet!
+
+</h2>
+
+<p>
+
+Add your first task above and start being productive 🚀
+
+</p>
+
+<button>
+
++ Add Your First Task
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- TASK LIST -->
+
+<section id="taskList">
+
+</section>
+
+
+<!-- FEATURE CARDS -->
+
+<section class="features">
+
+<div class="feature-card">
+
+<div class="icon purple">
+
+🚀
+
+</div>
+
+<div>
+
+<h3>
+
+Stay Organized
+
+</h3>
+
+<p>
+
+Keep all your tasks in one place.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="feature-card">
+
+<div class="icon green">
+
+🎯
+
+</div>
+
+<div>
+
+<h3>
+
+Stay Focused
+
+</h3>
+
+<p>
+
+Prioritize what matters most.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="feature-card">
+
+<div class="icon orange">
+
+📈
+
+</div>
+
+<div>
+
+<h3>
+
+Track Progress
+
+</h3>
+
+<p>
+
+Watch yourself achieve your goals.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="feature-card">
+
+<div class="icon blue">
+
+🏆
+
+</div>
+
+<div>
+
+<h3>
+
+Get Things Done
+
+</h3>
+
+<p>
+
+One task at a time, every day.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
